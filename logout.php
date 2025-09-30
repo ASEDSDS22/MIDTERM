@@ -1,22 +1,36 @@
 <?php
 session_start();
-$_SESSION = [];
 
-if(ini_get("session.use_cookies")) {
-    $params= session_get_cookie_params();
-    setcookie(session_name(),'',time() -42000,
-    $params["path"], $params["domain"],
-    $params["secure"],$params["httponly"]
+// Unset all session variables
+$_SESSION = array();
+
+// coookies deletion, para ate and left no crumbs
+if (ini_get("session.use_cookies")) {
+    $params = session_get_cookie_params();
+    setcookie(
+        session_name(),
+        '',
+        time() - 42000,
+        $params["path"],
+        $params["domain"],
+        $params["secure"],
+        $params["httponly"]
     );
-} 
+}
 
+// Destroy the session
 session_destroy();
-header("Location:login.php")
+
+// Redirect to login
+header("Location: login.php");
+exit;
 ?>
+
 
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="style.css">
     <title>Logout</title>
 </head>
 <body>

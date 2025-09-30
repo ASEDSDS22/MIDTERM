@@ -8,11 +8,12 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     exit;
 }
 
-// Condition to Update the User as a admin
+// Condition to update the user as a admin
 if (isset($_POST['update_user'])) {
     $id       = (int) $_POST['id'];
     $username = trim($_POST['username']);
     $email    = trim($_POST['email']);
+    $profile_picture = $_POST['profile_picture'] ?? null;
     $role     = trim($_POST['role']);
 
     if ($id && $username && $email && $role) {
@@ -21,6 +22,7 @@ if (isset($_POST['update_user'])) {
             ':username' => $username,
             ':email'    => $email,
             ':role'     => $role,
+            ':profile_picture' => $profile_picture,
             ':id'       => $id
         ]);
         $success_message = "User updated successfully!";
@@ -29,7 +31,7 @@ if (isset($_POST['update_user'])) {
     }
 }
 
-// Condition to Delete the User as a admin
+// Condition to delete the user as a admin
 if (isset($_POST['delete_user'])) {
     $id = (int) $_POST['id'];
     if ($id) {
@@ -49,18 +51,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Admin - Manage Users</title>
-    <style>
-        table { border-collapse: collapse; width: 90%; margin: 20px auto; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
-        th { background-color: #f4f4f4; }
-        form { display: inline; }
-        .btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; }
-        .btn-edit { background: #007bff; color: white; }
-        .btn-delete { background: #dc3545; color: white; }
-        .btn-add { background: #28a745; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px; }
-        .success { color: green; text-align: center; }
-        .error { color: red; text-align: center; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container" align="center">
@@ -78,6 +69,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <th>Username</th>
                 <th>Email</th>
                 <th>Role</th>
+                <th>Profile Picture</th>
                 <th>Actions</th>
             </tr>
 
@@ -96,6 +88,13 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </select>
                     </td>
                     <td>
+                        <?php if (!empty($user['profile_picture']) && file_exists($user['profile_picture'])): ?>
+                            <img src="<?= htmlspecialchars($user['profile_picture']) ?>" alt="Profile Picture" style="max-width: 50px; max-height: 50px;">
+                        <?php else: ?>
+                            Not uploaded yet.
+                        <?php endif; ?>
+                    </td>
+                    <td>
                         <button type="submit" name="update_user" class="btn btn-edit">Update</button>
                         <button type="submit" name="delete_user" class="btn btn-delete" onclick="return confirm('Delete this user?')">Delete</button>
                     </td>
@@ -104,7 +103,8 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </table>
 
-        <a href="register.php" class="btn-add"> Register New User</a>
+        <a href="register.php" class="btn-add"> Register New User</a><br><br>
+        <a href="logout.php" class="btn-back"> Logout</a>
     </div>
 </body>
-</html>
+</html> 

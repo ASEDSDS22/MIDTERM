@@ -11,7 +11,7 @@ if (isset($_POST['register'])) {
     $password = $_POST['password'];
     $role = $_POST['role'];
 
-    // Input validation
+    // try and catch block for error handling
     if (
         empty($username) ||
         empty($email) ||
@@ -22,7 +22,7 @@ if (isset($_POST['register'])) {
         $error_message = "All fields are required and role must be user or admin!";
     } else {
         try {
-            // Hash password
+            // Hash password, parang si mark tahimik lang
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
             // Check if username or email already exists
@@ -42,7 +42,7 @@ if (isset($_POST['register'])) {
                     ':role' => $role
                 ]);
 
-                // Success message + redirect
+                // Success message and redirect
                 $_SESSION['success'] = "Registration successful! Please log in.";
                 header("Location: login.php");
                 exit;
@@ -55,7 +55,7 @@ if (isset($_POST['register'])) {
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
+<link rel="stylesheet" href="style.css">
 <head>
     <meta charset="UTF-8">
     <title>User Registration</title>

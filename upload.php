@@ -46,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_FILES["fileToUpload"])) {
     // Try to upload if everything is OK
     if ($uploadOk == 1) {
         if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $target_file)) {
-            // Save file path in DB
+            // Save file path in DB for the user
             $stmt = $pdo->prepare("UPDATE users SET profile_picture = :profile_picture WHERE id = :id");
             $stmt->execute([
                 ':profile_picture' => $target_file,
