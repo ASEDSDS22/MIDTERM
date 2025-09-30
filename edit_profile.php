@@ -2,19 +2,19 @@
 session_start();
 include('index.php');
 
-// Check if user is logged in
+// login check
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit;
 }
 
-// Determine target user (admin can edit via ?id, normal users edit themselves)
+// determine what user to edit
 $user_id = $_SESSION['user_id'];
 if (isset($_GET['id']) && !empty($_GET['id'])) {
     $user_id = (int) $_GET['id'];
 }
 
-// Handle Update
+// update user info
 if (isset($_POST['update_user'])) {
     $username = trim($_POST['username'] ?? '');
     $email    = trim($_POST['email'] ?? '');
@@ -36,13 +36,13 @@ if (isset($_POST['update_user'])) {
     }
 }
 
-// Handle Delete
+// delete user
 if (isset($_POST['delete_user'])) {
     try {
         $stmt = $pdo->prepare("DELETE FROM users WHERE id = :id");
         $stmt->execute([':id' => $user_id]);
 
-        // If user deletes themselves → log out
+        // If user deletes themselves theb log out
         if ($user_id == $_SESSION['user_id']) {
             session_destroy();
             header("Location: login.php");
@@ -73,27 +73,7 @@ if (!$user) {
 <head>
     <meta charset="UTF-8">
     <title>Edit Profile</title>
-    <style>
-        .error {
-            color: red;
-        }
-
-        .success {
-            color: green;
-        }
-
-        .btn-delete {
-            background: red;
-            color: white;
-            padding: 5px 10px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-back {
-            margin-left: 10px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
